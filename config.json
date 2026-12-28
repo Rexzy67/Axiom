@@ -1,0 +1,147 @@
+{
+  "bot": {
+    "autoDeployCommands": true,
+    "leaveUnauthorizedGuilds": true,
+    "statusText": "The Awesome Challenge List",
+    "statusType": "Watching"
+  },
+  "github": {
+    "owner": "Rexzy67",
+    "repo": "The-Awesome-Challenge-List",
+    "branch": "main",
+    "commitMode": "direct",
+    "pollIntervalMinutes": 5,
+    "enableRepoWatcher": true
+  },
+  "channels": {
+    "modlogs": "modlogs",
+    "logs": "logs",
+    "staffChat": "staff-chat",
+    "rules": "rules",
+    "verify": "verifiy",
+    "arrivals": "arrivals",
+    "announcements": "announcements",
+    "subAnnouncements": "sub-announcements",
+    "siteChanges": "site-changes",
+    "giveaways": "giveaways-and-events",
+    "reordersAndApproved": "reorders-and-approved",
+    "approvedRecords": "approved-records",
+    "submissionChanges": "submission-changes",
+    "runSubmission": "run-submission",
+    "levelSubmission": "level-submission",
+    "runReview": "run-review",
+    "levelReview": "level-review",
+    "ticketCategory": "Tickets",
+    "ticketPanel": "tickets",
+    "ticketLogs": "logs"
+  },
+  "roles": {
+    "verified": "Member",
+    "unverified": "Unverified",
+    "staff": ["Staff", "Moderator", "Admin", "List Mod", "Owner"],
+    "reviewers": ["List Mod", "Reviewer", "Admin", "Staff", "Owner"],
+    "admin": ["Admin", "Owner"]
+  },
+  "verification": {
+    "minAccountAgeDays": 14,
+    "captchaLength": 6,
+    "captchaTimeoutSeconds": 300,
+    "rulesSummary": "By verifying, you agree to follow all TaCL server rules, respect staff and players, and follow our submission guidelines."
+  },
+  "automod": {
+    "enabled": true,
+    "exemptChannels": ["modlogs", "logs", "staff-chat", "run-submission", "level-submission"],
+    "bannedWords": [
+      "discord.gg/",
+      "discordapp.com/invite/"
+    ],
+    "blockInvites": true,
+    "blockExternalLinks": false,
+    "allowedLinkDomains": [
+      "youtube.com",
+      "youtu.be",
+      "twitch.tv",
+      "streamable.com",
+      "github.com",
+      "medal.tv",
+      "discord.com"
+    ],
+    "maxMentions": 5,
+    "spamMaxMessages": 6,
+    "spamWindowSeconds": 5,
+    "warnThresholdForTimeout": 3,
+    "timeoutMinutes": 10
+  },
+  "stickies": {
+    "debounceSeconds": 4
+  },
+  "announcements": {
+    "presets": {
+      "announcements": {
+        "label": "Announcements",
+        "channelKey": "announcements",
+        "color": "#FF4D6D",
+        "author": "TaCL • Announcement",
+        "pingRoleName": ""
+      },
+      "sub-announcements": {
+        "label": "Sub-Announcements",
+        "channelKey": "subAnnouncements",
+        "color": "#FFA62B",
+        "author": "TaCL • Sub-Announcement",
+        "pingRoleName": ""
+      },
+      "site-changes": {
+        "label": "Site Changes",
+        "channelKey": "siteChanges",
+        "color": "#38BDF8",
+        "author": "TaCL • Site Change",
+        "pingRoleName": ""
+      },
+      "list-updates": {
+        "label": "List Updates / Reorders",
+        "channelKey": "reordersAndApproved",
+        "color": "#A78BFA",
+        "author": "TaCL • List Update",
+        "pingRoleName": ""
+      },
+      "approved-records": {
+        "label": "Approved Records",
+        "channelKey": "approvedRecords",
+        "color": "#22C55E",
+        "author": "TaCL • Approved Record",
+        "pingRoleName": ""
+      },
+      "submission-changes": {
+        "label": "Submission Changes",
+        "channelKey": "submissionChanges",
+        "color": "#F43F5E",
+        "author": "TaCL • Submission Change",
+        "pingRoleName": ""
+      }
+    }
+  },
+  "tickets": {
+    "maxOpenPerUser": 2,
+    "categories": [
+      { "id": "general", "label": "General Support", "emoji": "🎫", "description": "General questions or help with the server." },
+      { "id": "records", "label": "Record / List Help", "emoji": "🏆", "description": "Help with runs, list placements, or site issues." },
+      { "id": "report", "label": "Report a User", "emoji": "🚨", "description": "Report rule-breaking behavior or cheated runs." },
+      { "id": "appeal", "label": "Appeal", "emoji": "⚖️", "description": "Appeal a moderation action or denied submission." }
+    ]
+  },
+  "submissions": {
+    "ignoredThreadTitles": [
+      "Run Submission Format",
+      "Run Submission Guidelines",
+      "Level Submission Format",
+      "Level Submission Guidelines",
+      "Challenge Submission Guidelines"
+    ],
+    "maxFps": 720,
+    "minLevelLengthSeconds": 10,
+    "maxLevelLengthSeconds": 45,
+    "lockThreadOnDecision": false,
+    "replyInThreadOnDecision": true
+  }
+}
