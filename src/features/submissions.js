@@ -532,6 +532,7 @@ async function handleModal(interaction) {
                 { name: 'Proof', value: `[Watch Video](${link})`, inline: true },
             ],
             footer: `Approved by ${user.tag}`,
+            ping: 'role',
         }).catch((err) => console.error('[submissions] Failed to post approved-records:', err.message));
 
         if (updated) {
@@ -650,6 +651,7 @@ async function handleModal(interaction) {
                 { name: 'Verification', value: `[Watch Video](${verification})`, inline: true },
             ],
             footer: `Approved by ${user.tag}`,
+            ping: 'role',
         }).catch((err) => console.error('[submissions] Failed to post list-updates:', err.message));
 
         if (updated) {

@@ -57,7 +57,8 @@ function buildAnnouncementModal(presetKey) {
 
     const pingInput = new TextInputBuilder()
         .setCustomId('ping')
-        .setLabel('Ping? (type: everyone, here, role, or leave blank)')
+        .setLabel('Ping (optional)')
+        .setPlaceholder('everyone, here, role, or leave blank')
         .setStyle(TextInputStyle.Short)
         .setRequired(false)
         .setMaxLength(32);
@@ -101,20 +102,28 @@ async function postPresetEmbed(guild, presetKey, { title, description, footer = 
     if (Array.isArray(fields) && fields.length > 0) embed.addFields(fields);
 
     let content = undefined;
+    let allowedMentions = { parse: [] };
     const pingLower = String(ping || '').trim().toLowerCase();
     if (pingLower === 'everyone') {
         content = '@everyone';
+        allowedMentions = { parse: ['everyone'] };
     } else if (pingLower === 'here') {
         content = '@here';
-    } else if (pingLower === 'role' && preset.pingRoleName) {
-        const role = findRole(guild, preset.pingRoleName);
-        if (role) content = `<@&${role.id}>`;
+        allowedMentions = { parse: ['everyone'] };
     } else if (pingLower && preset.pingRoleName) {
-        const role = findRole(guild, preset.pingRoleName);
-        if (role) content = `<@&${role.id}>`;
+        const target = String(preset.pingRoleName).trim();
+        let role = findRole(guild, target);
+        if (!role && /^\d{17,20}$/.test(target)) {
+            role = await guild.roles.fetch(target).catch(() => null);
+        }
+        const roleId = role?.id || (/^\d{17,20}$/.test(target) ? target : null);
+        if (roleId) {
+            content = `<@&${roleId}>`;
+            allowedMentions = { roles: [roleId] };
+        }
     }
 
-    const sent = await channel.send({ content, embeds: [embed] });
+    const sent = await channel.send({ content, embeds: [embed], allowedMentions });
     return { ok: true, channel, message: sent };
 }
 

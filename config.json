@@ -103,14 +103,14 @@
         "channelKey": "reordersAndApproved",
         "color": "#A78BFA",
         "author": "TaCL • List Update",
-        "pingRoleName": ""
+        "pingRoleName": "1534288119866855625"
       },
       "approved-records": {
         "label": "Approved Records",
         "channelKey": "approvedRecords",
         "color": "#22C55E",
         "author": "TaCL • Approved Record",
-        "pingRoleName": ""
+        "pingRoleName": "1534288119866855625"
       },
       "submission-changes": {
         "label": "Submission Changes",
